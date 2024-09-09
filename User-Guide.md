@@ -88,7 +88,7 @@ To create a new bucket, click the card with a plus sign in the middle. This will
 
 You must give the bucket a name (ideally a unique one, though they all have a unique ID).
 
-Files can be added or removed using the buttons above the file list boxes.
+Files can be added or removed using the buttons above the file list boxes. You can add the same file multiple times. This adds "weight" to to file and increases the likelihood that file will be used. The percentage indicator will show the likelihood of use.
 
 Buckets can be edited or deleted by clicking the pen icon or X icon in the bucket card respectively (when not currently creating or editing a bucket).
 
