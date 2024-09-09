@@ -120,3 +120,12 @@ To add a bucket to the sequence, click on a bucket to highlight it and press the
 
 Buckets can be edited or deleted by clicking the pen icon or X icon in the bucket card respectively (when not currently creating or editing a sequence).
 
+## The Sequence String
+
+Sequences are turned into preroll strings that are automatically added to your Plex settings from Preroll Plus's backend server. The update to the preroll string occurs in one of three occasions:
+
+1. When a movie is started after prerolls finish.
+2. Whenever you create/edit a sequence and save it.
+3. At midnight of the first day in a sequence schedule.
+
+When the string is updated in one of these three methods, it is checked against all existing sequences to see if the current time falls into a specific schedule. If the current time does not fall into an existing schedule, it will fallback to the unscheduled sequence. If there are no unscheduled sequences, the preroll string will be left blank an no prerolls will run.
