@@ -7,4 +7,3 @@ Preroll Plus is a dynamic preroll updater and scheduler for Plex. This app bypas
 * [Installation](https://github.com/chadwpalm/PrerollPlus/wiki/Installation)
 * [User Guide](https://github.com/chadwpalm/PrerollPlus/wiki/User-Guide)
 * [FAQ](https://github.com/chadwpalm/PrerollPlus/wiki/FAQ)
-* [Feature Requests](https://github.com/chadwpalm/PrerollPlus/wiki/Feature-Requests)
