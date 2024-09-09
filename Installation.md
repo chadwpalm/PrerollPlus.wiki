@@ -70,7 +70,7 @@ If you want to use a different port to access Preroll Plus you will not be able 
 
 To run Preroll Plus natively, you will need to install [Node JS](https://nodejs.org/) on to your machine. Node 18.15.0 LTS is the version this application was created to be run on, but it is possible that older/newer versions could still work.
 
-Even though Lumunarr was meant to be ran through a Docker container, it can still be ran natively on Windows, Linux, and MacOS.
+Even though Preroll Plus was meant to be ran through a Docker container, it can still be ran natively on Windows, Linux, and MacOS.
 
 ### Windows
 
@@ -102,7 +102,7 @@ C:\PrerollPlus\> npm start
 
 To install Preroll Plus on Linux you will need to clone the GitHub repository to your local machine. This can either be done by installing Git through your Linux distro's package manager and cloning through the command line, or by downloading the latest commit from either the [main](https://github.com/chadwpalm/PrerollPlus/archive/refs/heads/main.zip) or [develop](https://github.com/chadwpalm/PrerollPlus/archive/refs/heads/develop.zip) branch.
 
-If you wish to install git and clone from the command line, navigate to the parent directory of where you want to install Lumunarr and enter into the terminal:
+If you wish to install git and clone from the command line, navigate to the parent directory of where you want to install Preroll Plus and enter into the terminal:
 
 Mainline Branch:
 
@@ -125,7 +125,7 @@ $ mkdir /config
 $ npm start
 ```
 
-Preroll Plus stores its settings file in the /config of your system. This may cause permission issues when starting up the application for the first time. Preroll Plus will first attempt to create the /config directory and then create the settings initial file in that directory. The application may not be able to create the folder if it is ran by a non-root account. You may need to create the directory manually first before starting the application for the first time. Lumunarr will take in PUID and PGID environment variables on start up and set the settings file to those IDs. If you don't supply IDs, Preroll Plus will set the settings file to the same account IDs that the application is ran from.
+Preroll Plus stores its settings file in the /config of your system. This may cause permission issues when starting up the application for the first time. Preroll Plus will first attempt to create the /config directory and then create the settings initial file in that directory. The application may not be able to create the folder if it is ran by a non-root account. You may need to create the directory manually first before starting the application for the first time. Preroll Plus will take in PUID and PGID environment variables on start up and set the settings file to those IDs. If you don't supply IDs, Preroll Plus will set the settings file to the same account IDs that the application is ran from.
 
 ### Run as Background Process
 
