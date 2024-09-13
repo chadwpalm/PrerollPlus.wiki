@@ -12,7 +12,7 @@ You must be a Plex Media Server admin to access the webhooks setting on the serv
 
     http://<ip_address>:<port>/webhook
 
-The IP address will be the address where Preroll Plus is running. The port number will depend on whether Lumunarr is running natively or within a Docker container. If running natively, the default port will be 4949. If running in a Docker container, the port will be what was set as the _external_ port when the Docker container was initiated. Unless changed this will probably also be port 4949.
+The IP address will be the address where Preroll Plus is running. The port number will depend on whether Preroll Plus is running natively or within a Docker container. If running natively, the default port will be 4949. If running in a Docker container, the port will be what was set as the _external_ port when the Docker container was initiated. Unless changed this will probably also be port 4949.
 
 It is also important that the URL has /webhook included as that is the landing URL where webhooks are processed within Preroll Plus.
 
