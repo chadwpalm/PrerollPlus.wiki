@@ -74,8 +74,6 @@ When creating buckets, this is the directory that Preroll Plus will look for pre
 
 This is the location of your Plex prerolls as the Plex media server sees them. In other words, this is the path that will be in front of the preroll file names when generating the string.
 
-The reason for this is because when running in a Docker container the internal location in the container of your media is /prerolls. You will determine the location on the host based on how you mount the /prerolls volume when starting the container. Because of that, you will need to place the location that Plex sees the preroll media here. Most of the time this will match the host location of the volume mount when starting the container. (See [Docker installation](https://github.com/chadwpalm/PrerollPlus/wiki/Installation#docker))
-
 > Note: You will not be able to start configuring Buckets or Sequences until the Settings page is completed.
 
 ## Buckets
@@ -86,9 +84,11 @@ A **Bucket** in Preroll Plus is a container that holds a list of preroll media f
 
 To create a new bucket, click the card with a plus sign in the middle. This will open a new dialogue section where you can start adding media from the host into the bucket.
 
-You must give the bucket a name (ideally a unique one, though they all have a unique ID).
+You must give the bucket a name (ideally a unique one, though they all have a unique UUID).
 
-Files can be added or removed using the buttons above the file list boxes. You can add the same file multiple times. This adds "weight" to to file and increases the likelihood that file will be used. The percentage indicator will show the likelihood of use.
+Files can be added by clicking on them (multiple can be selected) and clicking the left-arrow between the boxes. They can be removed using the remove button above the file list "Files in bucket" box. You can add the same file multiple times. This adds "weight" to to file and increases the likelihood that file will be used. The percentage indicator will show the likelihood of use.
+
+You can also preview the prerolls by selecting one or more prerolls and clicking "Preview". If more than one is selected it will play them one by one.
 
 Buckets can be edited or deleted by clicking the pen icon or X icon in the bucket card respectively (when not currently creating or editing a bucket).
 
@@ -125,7 +125,7 @@ Buckets can be edited or deleted by clicking the pen icon or X icon in the bucke
 Sequences are turned into preroll strings that are automatically added to your Plex settings from Preroll Plus's backend server. The update to the preroll string occurs in one of three occasions:
 
 1. When a movie is started after prerolls finish.
-2. Whenever you create/edit a sequence and save it.
+2. Whenever you create/edit a sequence, bucket, or settings and save it.
 3. At midnight of the first day in a sequence schedule.
 
 When the string is updated in one of these three methods, it is checked against all existing sequences to see if the current time falls into a specific schedule. If the current time does not fall into an existing schedule, it will fallback to the unscheduled sequence. If there are no unscheduled sequences, the preroll string will be left blank an no prerolls will run.
