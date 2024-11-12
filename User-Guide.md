@@ -51,10 +51,12 @@ The settings page is where the Plex server and preroll locations are configured.
 
 To get a list of available Plex server locations, click the circle-arrows on the right size of the Server pulldown bar. Once complete, you can use the pulldown bar to select the Plex server you wish to use.
 
-There are four options:
+There are up to four options:
 
 1. Insecure Local IP/Port
 2. Secure Local IP/Port
+3. Insecure Remote IP/Port
+4. Secure Remote IP/Port
 
 Whether you want your connection to be secure or not is up to you. This will encrypt packets sent to your Plex server from Preroll Plus. The only information Preroll Plus sends to your Plex server is the completed preroll string.
 
@@ -70,9 +72,7 @@ When creating buckets, this is the directory that Preroll Plus will look for pre
 
 #### Plex location of preroll media
 
-This is the location of your Plex prerolls as the Plex media server sees them. In other words, this is the path that will be in front of the preroll file names when generating the string 
-
-This option is only available when running the application in a Docker container. If running natively, it will be grayed out and you can set your root location through the option above.
+This is the location of your Plex prerolls as the Plex media server sees them. In other words, this is the path that will be in front of the preroll file names when generating the string.
 
 The reason for this is because when running in a Docker container the internal location in the container of your media is /prerolls. You will determine the location on the host based on how you mount the /prerolls volume when starting the container. Because of that, you will need to place the location that Plex sees the preroll media here. Most of the time this will match the host location of the volume mount when starting the container. (See [Docker installation](https://github.com/chadwpalm/PrerollPlus/wiki/Installation#docker))
 
