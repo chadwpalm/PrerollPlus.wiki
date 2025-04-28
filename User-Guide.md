@@ -118,7 +118,7 @@ There are three rules to using schedules:
 
 To add a bucket to the sequence, click on a bucket to highlight it and press the left arrow to move it to the sequence. You can also remove buckets from the sequence or reorder a bucket in the sequence using the buttons below the sequence list.
 
-Buckets can be edited or deleted by clicking the pen icon or X icon in the bucket card respectively (when not currently creating or editing a sequence).
+Sequences can be edited or deleted by clicking the pen icon or X icon in the bucket card respectively (when not currently creating or editing a sequence).
 
 ## The Sequence String
 
