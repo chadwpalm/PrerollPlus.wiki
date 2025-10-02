@@ -76,6 +76,26 @@ This is the location of your Plex prerolls as the Plex media server sees them. I
 
 > Note: You will not be able to start configuring Buckets or Sequences until the Settings page is completed.
 
+#### File Monitor Polling (Advanced Setting)
+
+This setting changes backend file monitoring from using "inotify" to a polling method.
+
+If you are connecting to your prerolls directory using an SMB (or similar) share, it is more than likely that the file system's ability to be notified of file changes will not work.
+
+If you are finding that renaming, moving, or removing files in your preroll directory isn't automatically working, set this to "On" and Preroll Plus will monitor file changes using a constant polling of the file system.
+
+> If everything is already working correctly, it is recommended to keep this setting off.
+
+### Holidays
+
+This is where you will enter the API key if you wish to use the Calendarific API for retrieving holiday dates.
+
+> You can find your API key on your account dashboard toward the bottom of the page. You can obtain your API key at [https://calendarific.com](https://calendarific.com). The free tier allows up to 500 API calls per month. Preroll Plus caches calendars locally to reduce API calls to the website, so it is unlikely you will need to upgrade to a paid tier.
+
+#### Clear Calendar Cache (Advanced Setting)
+
+Click "Clear Calendar Cache" to delete all of the calendar cache files and Preroll Plus will re-pull the needed calendar and cache it on the next API call. A new calendar will be automatically pulled after the new year, so you won't need to worry about the upcoming year's dates on holidays with dates that change each year.
+
 ## Buckets
 
 A **Bucket** in Preroll Plus is a container that holds a list of preroll media files. A bucket is equivalent to the semi-colon delimited list of prerolls in Plex. A file is chosen from random from the list and played where it is located in the sequence (see next section on Sequences). A bucket can contain one file which will always be played in that location in the sequence, or as many files as you desire which one will be picked at random.
@@ -86,9 +106,23 @@ To create a new bucket, click the card with a plus sign in the middle. This will
 
 You must give the bucket a name (ideally a unique one, though they all have a unique UUID).
 
-Files can be added by clicking on them (multiple can be selected) and clicking the left-arrow between the boxes. They can be removed using the remove button above the file list "Files in bucket" box. You can add the same file multiple times. This adds "weight" to to file and increases the likelihood that file will be used. The percentage indicator will show the likelihood of use.
+There are two ways to add files to a bucket:
 
-You can also preview the prerolls by selecting one or more prerolls and clicking "Preview". If more than one is selected it will play them one by one.
+1. **Manual**
+
+   Files can be added by clicking on them (multiple can be selected) and clicking the left-arrow between the boxes. They can be removed using the remove button above the file list "Files in bucket" box. You can add the same file multiple times. This adds "weight" to to file and increases the likelihood that file will be used. The percentage indicator will show the likelihood of use.
+
+   You can also preview the prerolls by selecting one or more prerolls and clicking "Preview". If more than one is selected it will play them one by one.
+
+   Pros: With Manual you can add weights to files if you want one to show up more often, and you can mix and match files from different directories.
+   Cons: Any time you add or delete a file from your file system you will need to manually add or delete them from a bucket.
+
+2. **Directory**
+
+   You can select an entire directory to be used as a source for your bucket.
+
+   Pros: This can be advantageous if you plan to add or remove files from a directory on the file system and you don't have to go back and add or delete a file from a bucket that you've added or deleted from the directory.
+   Cons: You cannot use files from multiple directories when using the Directory option nor can you add weights to any files.
 
 Buckets can be edited or deleted by clicking the pen icon or X icon in the bucket card respectively (when not currently creating or editing a bucket).
 
@@ -100,19 +134,39 @@ A **Sequence** in Preroll Plus is a container that holds a list of buckets (see 
 
 To create a new sequence, click the card with a plus sign in the middle. This will open a new dialogue section where you can start adding buckets from the list of buckets.
 
-You must give the sequence a name (ideally a unique one, though they all have a unique ID).
+#### Name of sequence
+
+You must give the sequence a name (ideally a unique one, though they all have a unique ID internally).
+
+#### Sequence Priority
+
+Here you can assign a sequence priority. This is for when two or more sequences fall on the same day, it will choose the sequence with the higher priority.
+
+> Lower numbers are a higher priority with 1 being the highest and 100 being the lowest.
 
 #### Schedule
 
-You can choose to schedule a sequence to only occur between a start day and end day inclusively. If the current date falls between the start and end dates then that sequence will be chosen to use.
+There are three options for how to schedule a sequence:
 
-There are three rules to using schedules:
+1. **Schedule**
+   You can choose to schedule a sequence to only occur between a start day and end day inclusively. If the current date falls between the start and end dates then that sequence will be a candidate for use depending on priority.
 
-1. Two schedules cannot overlap. If you try to create a schedule that falls within the timeframe of an existing sequence, an error dialogue box will occur and you will need to use a different timeframe.
-2. You can only have one sequence designated as having no schedule. If you try to create more than one, an error dialogue box will occur and you will need to add a schedule or cancel the creation of the current sequence.
-3. If there is no scheduled sequence and you do not have a "No Schedule" sequence, Preroll Plus will leave the preroll string empty and no prerolls will be played.
+2. **No schedule**
+   This will set the sequence to be a candidate for use any day of the year depending on priority. There is no longer a rule that there can only be one sequence with no schedule, however if there is more than one, only the one with the highest priority will be used. This can be useful if you want one or more to be a placeholder where you can easily swap priorities between them to make one of them dominate.
 
-> There can only be one sequence used by Plex at a given time which is why schedules cannot overlap and why there cannot be more than one sequence without a schedule.
+3. **Holiday**
+   This option lets you set a specific holiday to use for your sequence schedule. This even support holidays that change dates from year to year. There are two sources you can use:
+   a. Legacy (Neger.Date): This is the online calendar API that has been in use since before v1.2.0. It is a completely free API and does not require a login or API key to use. The drawback is that it only supports public/federal holidays, so holidays like Valentine's Day or Mother's Day cannot be used.
+   b. Premier (Calendarific): This new API option (since v1.2.0) has a larger database of holidays to choose from (100's of holidays across over 200 countries). This API does require an account in order to obtain an API key (placed in Settings). The free tier for this API allows up to 500 API calls per month. Preroll Plus caches calendars locally to reduce API calls to the website, so it is unlikely you will need to upgrade to a paid tier.
+
+   Holiday Type: This option chooses different types of holidays based on how Calendarific categorizes them.
+   Sorting: You can use the sorting buttons to sort the holiday list by name or by date.
+
+There is only one rule when using schedules:
+
+1. Two schedules cannot have the same priority. Since only one sequence can be chosen at a time, it does not make sense for two sequences to share a priority. The string creation algorithm would not know which one to chose.
+
+The previous rules that said two schedules or no-schedule sequences cannot overlap is now obsolete. Priority numbers will now be the deciding factor on choosing sequences. For example, you may have a sequence scheduled for the entire month of February, but also have a holiday set for Valentine's Day (February 14th). If your holiday is give a priority of 1 and your month-long schedule a priority of 2, then when February 14th arrives it will choose the Valentine's bucket over the monthly one.
 
 #### Adding buckets to sequence
 
@@ -124,10 +178,10 @@ Sequences can be edited or deleted by clicking the pen icon or X icon in the buc
 
 ## The Sequence String
 
-Sequences are turned into preroll strings that are automatically added to your Plex settings from Preroll Plus's backend server. The update to the preroll string occurs in one of three occasions:
+Sequences are turned into preroll strings that are automatically added to your Plex server settings (Settings -> Extras -> Movie pre-roll video) from Preroll Plus's backend server. The update to the preroll string occurs in one of three occasions:
 
 1. When a movie is started after prerolls finish.
-2. Whenever you create/edit a sequence, bucket, or settings and save it.
-3. At midnight of the first day in a sequence schedule.
+2. Whenever you create/edit a sequence or bucket, or update the settings.
+3. Every day at midnight so that day's sequence is ready to go.
 
-When the string is updated in one of these three methods, it is checked against all existing sequences to see if the current time falls into a specific schedule. If the current time does not fall into an existing schedule, it will fallback to the unscheduled sequence. If there are no unscheduled sequences, the preroll string will be left blank an no prerolls will run.
+When the string is updated in one of these three methods, it is checked against all existing sequences to see if the current time falls into a specific schedule and then will choose the one with the highest priority. If there are no matched sequences (including ones without a schedule), the preroll string will be left blank an no prerolls will run.
