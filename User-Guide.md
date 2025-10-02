@@ -156,10 +156,13 @@ There are three options for how to schedule a sequence:
 
 3. **Holiday**
    This option lets you set a specific holiday to use for your sequence schedule. This even support holidays that change dates from year to year. There are two sources you can use:
+
    a. Legacy (Neger.Date): This is the online calendar API that has been in use since before v1.2.0. It is a completely free API and does not require a login or API key to use. The drawback is that it only supports public/federal holidays, so holidays like Valentine's Day or Mother's Day cannot be used.
+   
    b. Premier (Calendarific): This new API option (since v1.2.0) has a larger database of holidays to choose from (100's of holidays across over 200 countries). This API does require an account in order to obtain an API key (placed in Settings). The free tier for this API allows up to 500 API calls per month. Preroll Plus caches calendars locally to reduce API calls to the website, so it is unlikely you will need to upgrade to a paid tier.
 
    Holiday Type: This option chooses different types of holidays based on how Calendarific categorizes them.
+
    Sorting: You can use the sorting buttons to sort the holiday list by name or by date.
 
 There is only one rule when using schedules:
