@@ -1,4 +1,3 @@
 ### Why were webhooks used which require a Plex Pass?
 
-Please see this explanation on my other app Lumunarr:
-[Why were webhooks used which require a Plex Pass?](https://github.com/chadwpalm/Lumunarr/wiki/FAQ#why-were-webhooks-used-which-require-a-plex-pass)
+Preroll Plus needs to be signaled that the pre-rolls are finished playing and the movie has started so that it can update the pre-roll string in Plex to be ready for the next time someone watches a movie. Webhooks are the easiest way to achieve this because they are triggered at specific times rather than Preroll Plus continuously polling the server to see if a movie has started or not.
