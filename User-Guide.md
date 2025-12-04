@@ -183,8 +183,11 @@ Sequences can be edited or deleted by clicking the pen icon or X icon in the buc
 
 Sequences are turned into preroll strings that are automatically added to your Plex server settings (Settings -> Extras -> Movie pre-roll video) from Preroll Plus's backend server. The update to the preroll string occurs in one of three occasions:
 
-1. When a movie is started after prerolls finish.
-2. Whenever you create/edit a sequence or bucket, or update the settings.
+1. When a movie is started after prerolls finish. More specifically, when the actual movie file starts playing, not when you press play to watch a movie before the trailers/prerolls start playing.
+2. Whenever you create/edit a Sequence or Bucket and save it. This is because your edits can affect which prerolls play.
+3. Whenever you click Save on the settings page regardless of if you actually changed any settings or not. This is a good way to test the changing of the prerolls in Plex.
 3. Every day at midnight so that day's sequence is ready to go.
 
 When the string is updated in one of these three methods, it is checked against all existing sequences to see if the current time falls into a specific schedule and then will choose the one with the highest priority. If there are no matched sequences (including ones without a schedule), the preroll string will be left blank an no prerolls will run.
+
+> The logs should always show with a timestamp when the prerolls change.
