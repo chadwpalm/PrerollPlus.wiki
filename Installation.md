@@ -40,6 +40,7 @@ docker run -d \
 |-e PUID   |The user id for the settings file.|
 |-e GUID   |The group id for the settings file.|
 |-e TZ     |Sets the time zone for the logs.|
+|-e SCHEDULE_TIME|(Optional) Allows you to change the time that the pre-roll updates on a daily basis. If not used it will default to midnight. Use with caution since it will update for that calendar day, so if you set it late in the day then the period between midnight and the time you set will still be using the previous day's pre-rolls unless manually updated through the editing of the settings. (See: [The Sequence String](https://github.com/chadwpalm/PrerollPlus/wiki/User-Guide#the-sequence-string))|
 |-v        |\<path to config on host>:\<path to config in container><br />The left of the colon will be the path to the config on the host machine. The right of the colon<br /> will be the path of the config in the container. This should always be **/config**.|
 |-v        |\<path to preroll files>:\<path to config in container><br />The left of the colon will be the path to the root directory of your preroll files on the host machine.<br />The right of the colon will be the path of the internal location of the file in the container.<br />This should always be **/prerolls**.|
 |-p        |\<host port>:\<container port><br />The port on the left of the colon will be the port the browser will see when accessing the UI and webhooks.<br />The right of the colon is the port within the container.<br />This should always be **4949** as that is the port the Node server runs on.|
