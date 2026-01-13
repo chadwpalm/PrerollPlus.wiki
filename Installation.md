@@ -66,9 +66,7 @@ Note: Even though the config file is typically not accessed by any other softwar
     restart: unless-stopped
 ```
 
-Using `--network host` (CLI) or `network_mode: "host"` (Docker Compose) forces the Docker container to use the host's network configuration which includes the host's IP address, Netmask, Gateway, etc. This will allow the Hue Bridge discovery to be able to use mDNS for its search. Otherwise Preroll Plus will use Hue Discovery and grab the bridge IP address from the Hue Cloud.
-
-If you want to use a different port to access Preroll Plus you will not be able to use host mode with the Docker container. Consult with Docker's documentation on how to re-route ports.
+Using `--network host` (CLI) or `network_mode: "host"` (Docker Compose) forces the Docker container to use the host's network configuration which includes the host's IP address, Netmask, Gateway, etc. Omitting it will use the Docker network and will allow you to alter the port number.
 
 ## Native
 
